@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PAC-MAN • История аркады</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="art.js"></script>
+<div class="sidelines" aria-hidden="true">
+ <svg class="rail">
+  <defs>
+   <path id="corridors" d="M24 0V104Q24 120 40 120H120V40H200V120H280V40H440
+    M-10 200H120V280H40V360H-10 M200 200V360H120 M200 280H360V200H440V360H360
+    M280 120H360 M280 360V440H120V520H40V440H-10 M200 440V600H280V520H440V440H360
+    M-10 600H120V680H280V760H120 M24 840V680 M40 760H24
+    M360 600V760H440V680 M360 680H440"/>
+   <path id="dots" d="M80 0V80 M160 20V160H-8 M160 160H320V80H480
+    M160 160V320H80V400H240V320H400V240H480
+    M-8 240H80 M-8 560H160V480H320V400H480
+    M160 560V640H80V720H320V560H480 M80 720V840 M320 720V800H160"/>
+   <pattern id="route-tile" width="480" height="840" patternUnits="userSpaceOnUse">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+     <use href="#corridors" stroke="#6859fa" stroke-width="14"/>
+     <use href="#corridors" stroke="#0f0c32" stroke-width="9"/>
+     <use href="#dots" stroke="#b3a5ff" stroke-width="4" stroke-dasharray=".1 19.9"/>
+     <use href="#dots" class="runner" stroke="#66ffff" stroke-width="5" stroke-dasharray="2 690"/>
+    </g>
+    <g fill="#faaf66">
+     <circle cx="80" cy="320" r="7"/><circle cx="320" cy="160" r="7"/>
+     <circle cx="160" cy="560" r="7"/><circle cx="320" cy="720" r="7"/>
+    </g>
+   </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#route-tile)"/>
+ </svg>
+ <svg class="rail"><rect width="100%" height="100%" fill="url(#route-tile)"/></svg>
+</div>
+<header><nav>
+<a href="#home" class="brand"><i></i>PAC-MAN</a>
+<a href="#about">Об игре</a><a href="#history">История</a><a href="#makers">Создатели</a><a href="#play" class="arcade">▶ Играть</a>
+<a class="contact" href="#feedback">Обратная связь ↗</a>
+</nav></header>
+<main>
+<section id="home">
+<div class="stars"></div><div class="grid"></div><div class="orbit"></div><div class="meteor"></div><div class="meteor second"></div>
+<div class="intro">
+<small>АРКАДНАЯ КЛАССИКА &nbsp; / &nbsp; 1980</small>
+<h1 aria-label="PAC-MAN"></h1>
+<h2>Легенда лабиринта</h2>
+<p>Как жёлтый круг с большим аппетитом стал одним из самых узнаваемых героев видеоигр.</p>
+<a class="btn" href="#about"><b>▶</b> Начать знакомство</a> <a class="playlink" href="#play">Мини-игра ↓</a>
+</div>
+<svg id="machine" role="img" aria-label="Игровой автомат с Пакманом и четырьмя призраками" viewBox="0 0 400 525"></svg>
+</section>
+<div class="tape" aria-hidden="true"></div>
+<section id="about">
+<small>01 / ОБ ИГРЕ</small><h2>Правила лабиринта</h2>
+<p>Пакман бежит по коридорам и ест точки. Чтобы пройти уровень, нужно собрать их все. За каждым поворотом может ждать один из четырёх призраков. Столкновение стоит жизни.</p>
+<div class="items"><article><strong>10</strong>Маленькая точка</article><article><strong>50</strong>Большая точка</article><article><strong>200</strong>Первый пойманный призрак</article></div>
+<p>Большая точка на время меняет роли. Призраки синеют и удирают. За каждого следующего призрака, пойманного за это время, очки удваиваются. Успеешь съесть всех четырёх подряд — получишь 3000 очков за погоню.</p>
+<details open><summary>Почему у автомата всего один джойстик?</summary><p>Чтобы сыграть, достаточно выбрать одно из четырёх направлений. Пакман сам ест всё на пути. Поэтому новичок сразу понимает, как двигаться, а опытный игрок думает уже о другом. Свернуть к большой точке сейчас или подождать, пока все четыре призрака соберутся рядом?</p></details>
+<details><summary>Зачем в стенах два прохода?</summary><p>Левый и правый края лабиринта соединены. Если уйти за край экрана, Пакман появится на противоположной стороне. В тоннеле призраки замедляются, и герой может увеличить отрыв даже в самой тесной погоне.</p></details>
+<details><summary>Что происходит между раундами?</summary><p>После второго раунда Блинки гонится за Пакманом за край экрана. Через мгновение обратно мчится уже посиневший Блинки, а за ним — огромный Пакман. Команда называла такие короткие комедийные сценки «кофе-брейками». Они давали игроку передышку и показывали характеры героев без единой реплики.</p></details>
+</section>
+<section id="history">
+<small>02 / ИСТОРИЯ</small><h2>С чего всё началось</h2>
+<article><strong>Идея</strong><p>В конце 1970-х в игровых залах Японии были популярны космические стрелялки. Дизайнер Namco Тору Иватани хотел привлечь и тех, кто редко заходил в такие залы. Он выбрал занятие, знакомое каждому, — еду.</p></article>
+<article><strong>Пицца</strong><p>Иватани вспоминал, как взял кусок пиццы и увидел в оставшемся круге открытый рот. Ещё одной подсказкой стал японский знак 口, который означает «рот». А название игры напоминает «паку-паку» — так по-японски передают движения рта во время еды.</p></article>
+<article><strong>22 мая 1980</strong><p>В Токио игроки впервые попробовали Puck Man. Позже в том же году автомат добрался до США под именем Pac-Man. Короткое имя и простой силуэт вскоре появились на футболках, коробках для завтрака и телеэкранах.</p></article>
+<a class="source" href="https://www.gamedeveloper.com/audio/postmortem-i-pac-man-i-iwatani-s-rhapsody-in-yellow">Воспоминания Тору Иватани в Game Developer ↗</a>
+</section>
+<section id="makers">
+<small>03 / ЛЮДИ NAMCO</small><h2>Кто собрал автомат</h2>
+<p>За жёлтым кругом стояли люди разных профессий. Один придумывал правила, другой превращал их в код, а ещё кому-то нужно было решить, как будет звучать победа.</p>
+<div class="crew">
+<article><em>01 • ИДЕЯ И ГРАФИКА</em><strong>Тору Иватани</strong>Пришёл в Namco в 1977 году. До Пакмана работал над Gee Bee — смесью пинбола и игры с отбиванием мяча. Для новой игры он рисовал лабиринты и искал способ сделать погоню забавной. Так у противников появились яркие цвета и большие глаза, по которым видно, куда они собираются свернуть.</article>
+<article><em>02 • ПРОГРАММИРОВАНИЕ</em><strong>Сигэо Фунаки</strong>Написал программу аркадной игры. Представь перекрёсток с тремя выходами. Для каждого призрака программа выбирает свою цель и сравнивает, какой поворот приблизит его к ней. Отсюда ощущение, что за игроком охотится целая команда, хотя у каждого охотника своё простое правило.</article>
+<article><em>03 • МУЗЫКА</em><strong>Тосио Кай</strong>Сочинил мелодию начала игры и музыку для комических сценок между раундами. В интервью Кай вспоминал, как придумал ритм ударных и добавил аккорды, сдвинутые на полтона. Даже за несколько секунд вступления автомат успевает задать настроение целой партии.</article>
+<article><em>04 • ЭЛЕКТРОНИКА И ЗВУК</em><strong>Сигэити Исимура</strong>Для первых экспериментов команда использовала оборудование от космической аркады Galaxian. Когда определились с игрой, Исимура разработал новую плату из доступных для массового производства деталей. Он также работал над звуковыми эффектами игры.</article>
+</div>
+<a class="source" href="https://funfare.bandainamcoent.co.jp/7116/">Интервью команды Namco ↗</a>
+</section>
+<section id="team"><small>04 / ПРИЗРАКИ</small><h2>Четверо на хвосте</h2>
+<div class="items">
+<article><strong>Блинки</strong>Преследует Пакмана по пятам. Чем меньше точек остаётся, тем он быстрее.</article>
+<article><strong>Пинки</strong>Метит на несколько клеток вперёд по ходу движения Пакмана, чтобы его перехватить.</article>
+<article><strong>Инки</strong>Выбирает цель с учётом позиции Блинки. Вместе они могут зажать героя с двух сторон.</article>
+<article><strong>Клайд</strong>Издалека устремляется к Пакману, но вблизи поворачивает к своему углу.</article></div></section>
+<div class="tape" aria-hidden="true"></div><section id="play">
+<div class="game-guide">
+<small>БОНУС / МИНИ-ИГРА</small><h2>Неоновый курьер</h2>
+<p>Впереди 8 маршрутов. Собери все кристаллы и доберись до выхода в правом нижнем углу. С пятого маршрута к погоне присоединяется Клайд, оранжевый призрак.</p>
+<ul>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="#ffdf27" stroke-width="4"/></svg>Жёлтое кольцо даёт 6 секунд, чтобы обезвредить патрули касанием.</li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5 3 12l7 7M14 5l7 7-7 7" fill="none" stroke="#eb85ff" stroke-width="3"/></svg>Порталы переносят тебя на другой край лабиринта.</li>
+ <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h2V3h6v2h4V3h6v2h2v7h-2v2h-2v2h-2v2h-2v2h-4v-2H8v-2H6v-2H4v-2H2Z" fill="#ff5177"/></svg>За каждый пройденный маршрут получаешь одну жизнь. Максимум — пять.</li>
+</ul>
+</div>
+<div class="console">
+<div class="deck">
+<div class="track"><span id="track" aria-live="polite">Hammer of Justice</span>
+<button id="skip" title="Следующий трек" aria-label="Следующий трек">⏭</button></div>
+<label for="volume">Громкость <input id="volume" type="range" min="0" max="100" step="1" value="40"><b id="percent">40%</b></label>
+<button id="music" aria-pressed="true">♫ Музыка вкл.</button>
+<button id="audio" aria-pressed="false">Эффекты выкл.</button>
+</div>
+<div id="score"></div>
+<div class="game-board">
+<canvas width="1160" height="680" aria-label="Лабиринт с кристаллами"></canvas>
+<div id="victory" class="victory" hidden>
+ <img class="victory-cake" src="victory-cake.webp" alt="Шоколадный торт с вишнями">
+ <p>Торт оказался настоящим!</p>
+</div>
+</div>
+<div id="notice" role="status"></div>
+<button id="go" class="btn">▶ Играть</button>
+<div id="controls"><button data-dir="0" aria-label="Вверх">↑</button><button data-dir="1" aria-label="Влево">←</button><button data-dir="2" aria-label="Вниз">↓</button><button data-dir="3" aria-label="Вправо">→</button></div>
+<p>Стрелки или WASD · Пробел — пауза</p>
+</div></section>
+<script defer src="game.js"></script>
+<section id="feedback">
+<div class="feedback-copy">
+<small>05 / ОБРАТНАЯ СВЯЗЬ</small><h2>Оставь сообщение</h2>
+<p>Где ты впервые встретил Пакмана? Поделись историей или предложи, что добавить на сайт.</p>
+<form class="feedback-form" action="https://formsubmit.co/46722d9eb03cd28262b7da9842e03c33" method="post" aria-describedby="feedback-note">
+        <input type="hidden" name="_subject" value="PAC-MAN — обратная связь">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_url" value="">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="feedback-field">
+          <label for="feedback-name">Имя</label>
+          <input id="feedback-name" name="name" autocomplete="name" placeholder="Твоё имя" required maxlength="80">
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-email">Электронная почта</label>
+          <input id="feedback-email" name="email" type="email" autocomplete="email" placeholder="name@example.com" required maxlength="254">
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-topic">Тема обращения</label>
+          <select id="feedback-topic" name="topic" required>
+            <option value="" selected disabled>Выбери тему</option>
+            <option>Вопрос</option>
+            <option>Предложение</option>
+            <option>Ошибка на сайте или в игре</option>
+            <option>Другое</option>
+          </select>
+        </div>
+        <div class="feedback-field">
+          <label for="feedback-message">Сообщение</label>
+          <textarea id="feedback-message" name="message" rows="5" placeholder="Расскажи, что хочешь предложить или спросить" required maxlength="1500"></textarea>
+        </div>
+        <button class="btn feedback-submit" type="submit"><span>Отправить сообщение</span> <b aria-hidden="true">→</b></button>
+        <p id="feedback-note" class="feedback-note">После отправки здесь появится ответ FormSubmit.</p>
+        <p class="feedback-status" role="status" aria-live="polite" hidden></p>
+
+      </form>
+</div>
+<div class="postbox" aria-hidden="true">
+<svg viewBox="0 0 80 80" fill="none">
+ <defs>
+  <linearGradient id="letter-paper" x2="0" y2="1">
+   <stop stop-color="#fffef6"/><stop offset="1" stop-color="#c1b6ff"/>
+  </linearGradient>
+  <linearGradient id="letter-fold" x2="0" y2="1">
+   <stop stop-color="#a494ff"/><stop offset=".5" stop-color="#7359f9"/><stop offset="1" stop-color="#5336c2"/>
+  </linearGradient>
+  <linearGradient id="letter-front" x2="0" y2="1">
+   <stop stop-color="#8667ff"/><stop offset="1" stop-color="#4624bd"/>
+  </linearGradient>
+  <path id="glint" fill="currentColor" d="M-1 -5H1V-2H2V-1H5V1H2V2H1V5H-1V2H-2V1H-5V-1H-2V-2H-1Z"/>
+ </defs>
+ <g class="halo">
+  <circle cx="40" cy="38" r="32" stroke="#887bff" stroke-width=".28" stroke-dasharray=".4 1.6"/>
+  <circle cx="40" cy="38" r="29" stroke="#764bea" stroke-width=".18"/>
+ </g>
+ <g stroke="#966aff" stroke-width=".24">
+  <ellipse cx="40" cy="69" rx="24" ry="3.8" opacity=".45"/>
+  <ellipse cx="40" cy="69" rx="18" ry="2.6" fill="#341870"/>
+  <ellipse cx="40" cy="69" rx="12" ry="1.25" fill="#9d71ff" class="pool"/>
+ </g>
+ <g class="sparkles">
+  <use href="#glint" transform="translate(13 23) scale(.8)" color="#ffdf26"/>
+  <use href="#glint" transform="translate(64 12) scale(.52)" color="#fd83da"/>
+  <use href="#glint" transform="translate(70 45) scale(.78)" color="#41f8ff"/>
+  <use href="#glint" transform="translate(9 53) scale(.45)" color="#bc8fff"/>
+  <use href="#glint" transform="translate(26 7) scale(.4)" color="#42f8ff"/>
+  <use href="#glint" transform="translate(62 64) scale(.35)" color="#ffdc51"/>
+  <path fill="#fcb7ff" d="M5 36h1v1H5zM16 62h1v1h-1zM52 5h1v1h-1zM74 31h1v1h-1z"/>
+  <path fill="#ffe071" d="M12 43h1v1h-1zM68 26h1v1h-1zM21 13h1v1h-1zM73 56h1v1h-1z"/>
+ </g>
+ <g class="letter">
+  <path fill="#190c50" d="M15 34h50v26h-2v2H17v-2h-2Z"/>
+  <path fill="#58ebff" d="M15 34h2v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h10v2h3v2h3v2h3v2h3v2h3v2h3v2h2v24h-2v2H17v-2h-2Z"/>
+  <path fill="#39209b" d="M16 35h2v-2h3v-2h3v-2h3v-2h26v2h3v2h3v2h3v2h2v23H16Z"/>
+  <g class="paper">
+   <path fill="#392573" d="M20 17h2v-2h36v2h2v39H20Z"/>
+   <path fill="url(#letter-paper)" d="M21 18h2v-2h34v2h2v36H21Z"/>
+   <path fill="#b4a1f2" d="M21 18h2v24h-2zM57 18h2v24h-2z"/>
+   <g class="seal">
+    <path fill="#ce227c" d="M33 23h2v-2h4v2h2v-2h4v2h2v5h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2Z"/>
+    <path fill="#ff416f" d="M33 22h2v-2h4v2h2v-2h4v2h2v4h-2v2h-2v2h-2v2h-2v-2h-2v-2h-2v-2h-2Z"/>
+    <path fill="#ffb5ce" d="M35 22h3v1h-2v2h-1Z"/>
+   </g>
+   <path class="delivered" fill="#009b86" d="M32 26h3v2h2v2h2v-2h2v-2h2v-2h2v-2h2v-2h3v4h-2v2h-2v2h-2v2h-2v2h-2v2h-4v-2h-2v-2h-2Z"/>
+   <g class="ink"><path d="M28 36h24v2H28Z"/><path d="M31 40h18v2H31Z"/><path d="M36 44h8v2h-8Z"/></g>
+  </g>
+  <path fill="url(#letter-fold)" d="M16 35h3v2h3v2h3v2h3v2h3v2h3v2h3v2h6v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v-2h3v23H16Z"/>
+  <path fill="#d0beff" d="M16 35h3v2h3v2h3v2h3v2h3v2h3v2h3v2h-4v-2h-3v-2h-3v-2h-3v-2h-3v-2h-3v-2h-2Z"/>
+  <path fill="#72fbff" d="M64 35h-3v2h-3v2h-3v2h-3v2h-3v2h-3v2h-3v2h4v-2h3v-2h3v-2h3v-2h3v-2h3v-2h2Z"/>
+  <path fill="#341994" d="M16 56h3v-2h3v-2h3v-2h3v-2h3v-2h3v1h3v2h6v-2h3v-1h3v2h3v2h3v2h3v2h3v2h3v2h-2v1H18v-1h-2Z"/>
+  <path fill="url(#letter-front)" d="M18 57h3v-2h3v-2h3v-2h3v-2h3v-2h14v2h3v2h3v2h3v2h3v2h3v2H18Z"/>
+  <path fill="#bba9ff" d="M33 47h14v1H33ZM30 49h3v1h-3zM27 51h3v1h-3zM24 53h3v1h-3zM21 55h3v1h-3zM47 49h3v1h-3zM50 51h3v1h-3zM53 53h3v1h-3zM56 55h3v1h-3z"/>
+  <path fill="#ffc726" d="M37 48h6v1h1v6h-1v1h-6v-1h-1v-6h1Z"/>
+  <path fill="#ff9640" d="M37 54h6v2h-6Z"/>
+  <path fill="#fff7a2" d="M37 49h4v1h-3v2h-1Z"/>
+ </g>
+</svg>
+</div>
+</section>
+</main><footer>Фан-сайт • PAC-MAN © Bandai Namco Entertainment Inc. <a href="#home">Наверх ↑</a></footer>
+</html>
+
+
